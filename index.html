@@ -1,0 +1,352 @@
+<!DOCTYPE HTML>
+<html lang="es">
+
+<head>
+	<title>Fin de Año Underc0de | Daniel Videla — Dabre Digital (Dev Full Stack & Fotografía)</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="description" content="Álbum digital del evento de fin de año de Underc0de. Cobertura fotográfica y desarrollo web por Daniel Videla (Dabre Digital), desarrollador full stack y fotógrafo." />
+	<meta name="keywords" content="Daniel Videla, Dabre Digital, Underc0de, evento fin de año, fotografía de eventos, desarrollador full stack, galería de fotos" />
+	<meta name="author" content="Daniel Videla" />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://danielvidela.github.io/underc0de-fin-de-ano/" />
+
+	<!-- Open Graph / WhatsApp / LinkedIn / Instagram -->
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="es_AR" />
+	<meta property="og:site_name" content="Dabre Digital — Daniel Videla" />
+	<meta property="og:title" content="Fin de Año Underc0de | Daniel Videla — Dabre Digital" />
+	<meta property="og:description" content="Buscá tus fotos del cierre de año de Underc0de, compartilas en tus redes y etiquetá a @dabre.danielv y @underc0de." />
+	<meta property="og:url" content="https://danielvidela.github.io/underc0de-fin-de-ano/" />
+	<meta property="og:image" content="https://danielvidela.github.io/underc0de-fin-de-ano/images/home.png" />
+
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Fin de Año Underc0de | Daniel Videla — Dabre Digital" />
+	<meta name="twitter:description" content="Álbum del evento de fin de año de Underc0de por Daniel Videla (Dev Full Stack & Fotografía)." />
+	<meta name="twitter:image" content="https://danielvidela.github.io/underc0de-fin-de-ano/images/home.png" />
+
+	<!-- Datos estructurados JSON-LD -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Event",
+		"name": "Evento Fin de Año Underc0de",
+		"description": "Galería fotográfica del evento de fin de año de Underc0de desarrollada y fotografiada por Daniel Videla (Dabre Digital).",
+		"image": "https://danielvidela.github.io/underc0de-fin-de-ano/images/home.png",
+		"url": "https://danielvidela.github.io/underc0de-fin-de-ano/",
+		"organizer": {
+			"@type": "Organization",
+			"name": "Underc0de",
+			"url": "https://underc0de.org"
+		},
+		"performer": {
+			"@type": "Person",
+			"name": "Daniel Videla",
+			"alternateName": "Dabre Digital",
+			"jobTitle": "Full Stack Developer & Photographer",
+			"url": "https://danielvidela.github.io/dabre_digital/",
+			"sameAs": [
+				"https://www.instagram.com/dabre.danielv?jplx=MWxrZW4ybW53anc2YQ==",
+				"https://www.linkedin.com/in/daniel-videla-fullstackdeveloper",
+				"https://danielvidela.github.io/dabre_digital/"
+			]
+		}
+	}
+	</script>
+
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<noscript>
+		<link rel="stylesheet" href="assets/css/noscript.css" />
+	</noscript>
+	<style>
+		#wrapper #main .items .item.intro {
+			background-color: #0f172a !important;
+			background-image: linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.72)), url("images/home.png") !important;
+			background-size: cover !important;
+			background-position: center !important;
+			background-repeat: no-repeat !important;
+		}
+
+		html,
+		body {
+			overflow-x: hidden;
+			max-width: 100%;
+		}
+
+		.item.thumb img {
+			object-fit: cover;
+			object-position: center 15%;
+			filter: grayscale(100%);
+			-webkit-filter: grayscale(100%);
+			transition: filter 0.3s ease, -webkit-filter 0.3s ease;
+		}
+
+		.item.thumb:hover img,
+		.item.thumb:focus-within img,
+		.item.thumb:active img {
+			filter: grayscale(0%);
+			-webkit-filter: grayscale(0%);
+		}
+
+		.poptrox-popup .pic img {
+			filter: none !important;
+			-webkit-filter: none !important;
+		}
+
+		#share-overlay-btn {
+			position: fixed;
+			bottom: 24px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 20000;
+			background: #f8fafc;
+			color: #0f172a;
+			border: 1px solid rgba(15, 23, 42, 0.18);
+			padding: 10px 22px;
+			border-radius: 999px;
+			font-family: inherit;
+			font-size: 14px;
+			font-weight: 700;
+			letter-spacing: 0.3px;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+			cursor: pointer;
+			display: none;
+			align-items: center;
+			gap: 8px;
+			white-space: nowrap;
+			transition: transform 0.15s ease, background-color 0.15s ease;
+		}
+
+		#share-overlay-btn:hover {
+			background: #ffffff;
+		}
+
+		#share-overlay-btn:active {
+			transform: translateX(-50%) scale(0.96);
+		}
+
+		#toast-msg {
+			position: fixed;
+			top: 20px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 20001;
+			background: #f8fafc;
+			color: #0f172a;
+			border: 1px solid rgba(15, 23, 42, 0.2);
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+			padding: 10px 18px;
+			border-radius: 10px;
+			font-size: 13px;
+			display: none;
+			text-align: center;
+			max-width: 90%;
+		}
+	</style>
+</head>
+
+<body class="is-preload">
+
+	<div id="toast-msg"></div>
+
+	<button id="share-overlay-btn" type="button" onclick="procesarYCompartir()">
+		Compartir
+	</button>
+
+	<div id="wrapper">
+
+		<header id="header" style="display:none;">
+			<span>Álbum Fin de Año Underc0de — Daniel Videla (Dabre Digital)</span>
+		</header>
+
+		<section id="main">
+
+			<div class="items" id="fila-superior">
+				<div class="item intro span-2">
+					<h1>Underc0de</h1>
+					<p>Evento Fin de Año<br />
+						<strong>Daniel Videla</strong> · Dabre Digital (Dev & Ph)
+					</p>
+				</div>
+			</div>
+
+			<div class="items" id="fila-inferior"></div>
+
+		</section>
+
+		<footer id="footer">
+			<section>
+				<p>Cobertura fotográfica y desarrollo web por <strong>Daniel Videla</strong> (<strong>Dabre Digital</strong> — Full Stack Developer & Fotógrafo) para el evento de fin de año de <strong>Underc0de</strong>. Buscá tu foto, compartila y etiquetanos.</p>
+			</section>
+			<section>
+				<ul class="icons">
+					<li><a href="https://www.instagram.com/dabre.danielv?jplx=MWxrZW4ybW53anc2YQ==" target="_blank" rel="noopener"
+							class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+					<li><a href="https://www.linkedin.com/in/daniel-videla-fullstackdeveloper" target="_blank" rel="noopener"
+							class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+					<li><a href="https://danielvidela.github.io/dabre_digital/" target="_blank" rel="noopener"
+							class="icon solid fa-globe"><span class="label">Sitio Web</span></a></li>
+					<li><a href="https://wa.me/5492613868260?text=Hola%20Daniel%2C%20vi%20el%20%C3%A1lbum%20de%20Underc0de%20de%20Dabre%20Digital." target="_blank" rel="noopener"
+							class="icon brands fa-whatsapp"><span class="label">WhatsApp</span></a></li>
+				</ul>
+				<ul class="copyright">
+					<li>© <a href="https://danielvidela.github.io/dabre_digital/" target="_blank" rel="noopener">Daniel Videla — Dabre Digital</a></li>
+					<li>Comunidad: <a href="https://underc0de.org" target="_blank" rel="noopener">Underc0de</a></li>
+				</ul>
+			</section>
+		</footer>
+
+	</div>
+
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.poptrox.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+
+	<script>
+		const CONFIG = {
+			totalFotos: 76,
+			igFotografo: "@dabre.danielv",
+			igEvento: "@underc0de",
+			textoMarcaAgua: "DABRE DIGITAL | Daniel Videla",
+			subtextoMarcaAgua: "Fin de Año Underc0de · Dev & Ph"
+		};
+
+		const filaSup = document.getElementById("fila-superior");
+		const filaInf = document.getElementById("fila-inferior");
+		const tamanos = ["span-1", "span-2", "span-1", "span-2", "span-3", "span-1"];
+
+		for (let i = 1; i <= CONFIG.totalFotos; i++) {
+			const num = String(i).padStart(2, "0");
+			const spanClass = tamanos[i % tamanos.length];
+			const titulo = `Underc0de #${num} — Daniel Videla`;
+
+			const articleHTML = `
+					<article class="item thumb ${spanClass}">
+						<h2>${titulo}</h2>
+						<a href="images/fulls/${num}.jpg" class="image">
+							<img src="images/thumbs/${num}.jpg" alt="Foto ${num} evento fin de año Underc0de por Daniel Videla - Dabre Digital" loading="lazy">
+						</a>
+					</article>
+				`;
+
+			if (i <= Math.ceil(CONFIG.totalFotos / 2)) {
+				filaSup.insertAdjacentHTML("beforeend", articleHTML);
+			} else {
+				filaInf.insertAdjacentHTML("beforeend", articleHTML);
+			}
+		}
+
+		let fotoActualUrl = "";
+		const shareBtn = document.getElementById("share-overlay-btn");
+
+		const observer = new MutationObserver(() => {
+			const popupImg = document.querySelector(".poptrox-popup .pic img");
+			if (popupImg && popupImg.src) {
+				fotoActualUrl = popupImg.src;
+				shareBtn.style.display = "flex";
+			} else {
+				shareBtn.style.display = "none";
+			}
+		});
+		observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+
+		function mostrarToast(mensaje) {
+			const toast = document.getElementById("toast-msg");
+			toast.innerText = mensaje;
+			toast.style.display = "block";
+			setTimeout(() => { toast.style.display = "none"; }, 4500);
+		}
+
+		async function procesarYCompartir() {
+			if (!fotoActualUrl) return;
+
+			const textoOriginalBtn = shareBtn.innerText;
+			shareBtn.innerText = "Generando...";
+
+			const textoSocial = `Evento Fin de Año ${CONFIG.igEvento} 📸💻 Ph & Full Stack Dev: ${CONFIG.igFotografo} (Daniel Videla)`;
+			try {
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					await navigator.clipboard.writeText(textoSocial);
+					mostrarToast(`Texto copiado para pegar al compartir: "${textoSocial}"`);
+				}
+			} catch (e) {
+				console.log("Portapapeles no disponible");
+			}
+
+			const img = new Image();
+			img.src = fotoActualUrl;
+
+			img.onload = () => {
+				try {
+					const canvas = document.createElement("canvas");
+					const ctx = canvas.getContext("2d");
+
+					canvas.width = img.naturalWidth;
+					canvas.height = img.naturalHeight;
+
+					ctx.drawImage(img, 0, 0);
+
+					const gradHeight = canvas.height * 0.14;
+					const gradient = ctx.createLinearGradient(0, canvas.height - gradHeight, 0, canvas.height);
+					gradient.addColorStop(0, "rgba(0,0,0,0)");
+					gradient.addColorStop(1, "rgba(0,0,0,0.78)");
+					ctx.fillStyle = gradient;
+					ctx.fillRect(0, canvas.height - gradHeight, canvas.width, gradHeight);
+
+					const fontSizeMain = Math.max(24, Math.floor(canvas.width * 0.025));
+					const fontSizeSub = Math.max(16, Math.floor(canvas.width * 0.016));
+					const padding = Math.floor(canvas.width * 0.03);
+
+					ctx.textAlign = "right";
+					ctx.fillStyle = "#ffffff";
+					ctx.font = `bold ${fontSizeMain}px sans-serif`;
+					ctx.fillText(CONFIG.textoMarcaAgua, canvas.width - padding, canvas.height - padding - fontSizeSub - 6);
+
+					ctx.fillStyle = "#38bdf8";
+					ctx.font = `${fontSizeSub}px sans-serif`;
+					ctx.fillText(CONFIG.subtextoMarcaAgua, canvas.width - padding, canvas.height - padding);
+
+					canvas.toBlob(async (blob) => {
+						shareBtn.innerText = textoOriginalBtn;
+						if (!blob) return;
+
+						const file = new File([blob], "underc0de-dabredigital.jpg", { type: "image/jpeg" });
+
+						if (navigator.canShare && navigator.canShare({ files: [file] })) {
+							try {
+								await navigator.share({
+									files: [file],
+									title: "Fin de Año Underc0de — Daniel Videla (Dabre Digital)",
+									text: textoSocial
+								});
+							} catch (err) {
+								console.log("Compartir cancelado");
+							}
+						} else {
+							const link = document.createElement("a");
+							link.download = "underc0de-dabredigital.jpg";
+							link.href = URL.createObjectURL(blob);
+							link.click();
+							setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+						}
+					}, "image/jpeg", 0.92);
+				} catch (err) {
+					shareBtn.innerText = textoOriginalBtn;
+					mostrarToast("No se pudo preparar la imagen en este navegador.");
+				}
+			};
+
+			img.onerror = () => {
+				shareBtn.innerText = textoOriginalBtn;
+				mostrarToast("Error al cargar la imagen completa.");
+			};
+		}
+	</script>
+	<script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
