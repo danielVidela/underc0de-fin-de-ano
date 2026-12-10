@@ -19,6 +19,10 @@
 	<meta property="og:description" content="Buscá tus fotos del cierre de año de Underc0de, compartilas en tus redes y etiquetá a @dabre.danielv y @underc0de." />
 	<meta property="og:url" content="https://danielvidela.github.io/underc0de-fin-de-ano/" />
 	<meta property="og:image" content="https://danielvidela.github.io/underc0de-fin-de-ano/images/home.png" />
+	<meta property="og:image:secure_url" content="https://danielvidela.github.io/underc0de-fin-de-ano/images/home.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 
 	<!-- Twitter -->
 	<meta name="twitter:card" content="summary_large_image" />
@@ -82,7 +86,7 @@
 		#dabre-preloader {
 			position: fixed;
 			inset: 0;
-			z-index: 99999;
+			z-index: 999999;
 			background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
 			display: flex;
 			flex-direction: column;
@@ -90,7 +94,9 @@
 			justify-content: center;
 			padding: 24px;
 			text-align: center;
-			transition: opacity 0.45s ease, visibility 0.45s ease;
+			opacity: 1;
+			visibility: visible;
+			transition: opacity 0.6s ease, visibility 0.6s ease;
 		}
 
 		#dabre-preloader.is-hidden {
@@ -118,7 +124,7 @@
 		}
 
 		.dabre-viewfinder::before {
-			animation: dabrePulse 2.2s ease-in-out infinite;
+			animation: dabrePulse 2.4s ease-in-out infinite;
 		}
 
 		.dabre-viewfinder::after {
@@ -126,7 +132,7 @@
 			border-radius: 16px;
 			border-style: dashed;
 			border-color: rgba(248, 250, 252, 0.45);
-			animation: dabreSpin 7s linear infinite;
+			animation: dabreSpin 8s linear infinite;
 		}
 
 		.dabre-aperture {
@@ -187,7 +193,7 @@
 			width: 45%;
 			border-radius: 999px;
 			background: linear-gradient(90deg, #38bdf8, #818cf8);
-			animation: dabreBarSlide 1.35s ease-in-out infinite;
+			animation: dabreBarSlide 1.5s ease-in-out infinite;
 		}
 
 		@keyframes dabrePulse {
@@ -350,11 +356,15 @@
 	<script src="assets/js/util.js"></script>
 
 	<script>
-		// Control del preloader Dabre Digital
+		// Control del preloader Dabre Digital (duración equilibrada y no invasiva)
 		(function gestionarPreloaderDabre() {
 			const preloader = document.getElementById("dabre-preloader");
 			const statusText = document.getElementById("dabre-status-text");
 			if (!preloader) return;
+
+			const inicio = Date.now();
+			const duracionMinimaPostLoad = 1200; // tiempo extra tras cargar para que se aprecie bien
+			const duracionMaximaSeguridad = 3200; // tope para no resultar invasivo
 
 			const pasos = [
 				"lens.focus() · cargando encuadres...",
@@ -365,7 +375,7 @@
 			const pasoInterval = setInterval(() => {
 				idx = (idx + 1) % pasos.length;
 				if (statusText) statusText.textContent = pasos[idx];
-			}, 750);
+			}, 900);
 
 			let cerrado = false;
 			function ocultarPreloader() {
@@ -376,15 +386,16 @@
 				preloader.classList.add("is-hidden");
 				setTimeout(() => {
 					if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
-				}, 500);
+				}, 650);
 			}
 
 			window.addEventListener("load", () => {
-				setTimeout(ocultarPreloader, 450);
+				const transcurrido = Date.now() - inicio;
+				const esperaRestante = Math.max(duracionMinimaPostLoad, Math.min(2000 - transcurrido, duracionMinimaPostLoad));
+				setTimeout(ocultarPreloader, esperaRestante);
 			});
 
-			// Fallback de seguridad para no bloquear al usuario si tarda un recurso externo
-			setTimeout(ocultarPreloader, 6000);
+			setTimeout(ocultarPreloader, duracionMaximaSeguridad);
 		})();
 
 		const CONFIG = {
